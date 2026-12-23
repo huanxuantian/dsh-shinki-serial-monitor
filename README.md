@@ -38,6 +38,8 @@ OTA 文件传输（XMODEM/YMODEM）也未实现。
 - **用户动作回传给 AI**：用户在占用视图改参或关闭 agent 持有的端口时，host 用注入的 `notifyOwner`
   钩子查 `ctx.agents` 拿到那个会话，`agent.followup(createUserMessage(...))` 投一条中文提示（端口、
   会话 id、新参数或关闭原因）；投递结果写进 `notify.delivered` 与操作日志，投递失败不影响关闭本身。
+  source 为 DSH 0.3 / session format v4 的 `{ kind: 'plugin:dsh-shinki-serial-monitor', form: 'notice', summary }`
+  （v4 拒收旧的 `{kind:'plugin',plugin:…}` 包装）。`tests/context-source-gate.test.mjs` 是回归门禁。
 - **权限围栏**：`/shinki-serial/*` 只接受回环 socket，或 Host 头命中 `ctx.web.trustedHosts`（取不到时
   退化为仅回环），因此对外暴露的 dsh web 不能借浏览器驱动本机串口；请求体上限 256 KB。
 - **工具面合并**：`lib/tools.js` 定义 7 个 `serial_*` 规格，再按类合并成 `serial_ports` + `serial` 两个
@@ -149,7 +151,7 @@ const application = runProfile({ profile: "desktop", args: ["--no-open", "--port
 
 ## 环境要求
 
-- Node 20+（`package.json` 的 `engines`）。
+- Node 20+、DSH **^0.3.0-rc.4**（`package.json` 的 `engines.dsh`；session format v4 的 message source 要求 producer-owned kind）。
 - `serialport` ^12 原生模块。未安装或构建被拦截时插件自动降级为仅 Web Serial。
 - 图形宿主 + Chromium 桌面壳：Web Serial 走 `navigator.serial`。
 - 无外部 CLI 依赖，`serialport` 之外没有系统级安装步骤。
@@ -186,7 +188,7 @@ node --test        # 8 个文件 56 例：codecs、levels、buffer、presets、l
 
 ### 版本号
 
-当前 `package.json` 为 **0.2.10**。`lib/routes.js` 与 `lib/client.js` 各自硬编码了一份 `PLUGIN_VERSION`
+当前 `package.json` 为 **0.2.11**。`lib/routes.js` 与 `lib/client.js` 各自硬编码了一份 `PLUGIN_VERSION`
 （浏览器半边读不到 `package.json`），**两处仍是 0.2.4**：`GET /shinki-serial/status` 返回的
 `pluginVersion` 与面板角标显示的都是 0.2.4。改版本时三处一起改。
 
