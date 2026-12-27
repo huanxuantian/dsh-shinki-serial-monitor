@@ -151,7 +151,7 @@ const application = runProfile({ profile: "desktop", args: ["--no-open", "--port
 
 ## 环境要求
 
-- Node 20+、DSH **^0.3.0-rc.4**（`package.json` 的 `engines.dsh`；session format v4 的 message source 要求 producer-owned kind）。
+- Node 20+、DSH **0.3.0-rc.4 ~ 0.4.x**（`package.json` 的 `engines.dsh: >=0.3.0-rc.4 <0.5.0`；session format v4 的 message source 要求 producer-owned kind）。
 - `serialport` ^12 原生模块。未安装或构建被拦截时插件自动降级为仅 Web Serial。
 - 图形宿主 + Chromium 桌面壳：Web Serial 走 `navigator.serial`。
 - 无外部 CLI 依赖，`serialport` 之外没有系统级安装步骤。
@@ -188,7 +188,7 @@ node --test        # 8 个文件 56 例：codecs、levels、buffer、presets、l
 
 ### 版本号
 
-当前 `package.json` 为 **0.2.11**。`lib/routes.js` 与 `lib/client.js` 各自硬编码了一份 `PLUGIN_VERSION`
+当前 `package.json` 为 **0.2.12**。`lib/routes.js` 与 `lib/client.js` 各自硬编码了一份 `PLUGIN_VERSION`
 （浏览器半边读不到 `package.json`），**两处仍是 0.2.4**：`GET /shinki-serial/status` 返回的
 `pluginVersion` 与面板角标显示的都是 0.2.4。改版本时三处一起改。
 

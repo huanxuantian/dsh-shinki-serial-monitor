@@ -45,3 +45,8 @@ test('notifyOwner 的 followup 仍走 createUserMessage + ownerNoticeSource', ()
   assert.match(src, /agent\.followup\(createUserMessage\(\{/);
   assert.match(src, /source:\s*ownerNoticeSource\(session, action\)/);
 });
+
+test('engines.dsh 兼容范围覆盖 0.3.0-rc.4 到 0.4.x（防止再次被 0.4 拒绝加载）', () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(pkg.engines.dsh, '>=0.3.0-rc.4 <0.5.0');
+});
