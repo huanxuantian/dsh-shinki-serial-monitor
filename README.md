@@ -89,7 +89,7 @@ dsh-shinki-serial-monitor/
 │   ├── logline.js        # LogLine 构造
 │   ├── presets.js        # 波特率表 / 默认参数 / Web Serial 子集
 │   └── locales.js        # zh / en 文案（命名空间 serialMonitor）
-├── tests/                # node --test，8 个文件 56 例
+├── tests/                # node --test，9 个文件 60 例
 └── REPLAY-NOTES.md       # 历史重演说明
 ```
 
@@ -162,7 +162,7 @@ const application = runProfile({ profile: "desktop", args: ["--no-open", "--port
 ## 开发
 
 ```sh
-node --test        # 8 个文件 56 例：codecs、levels、buffer、presets、logline、
+node --test        # 9 个文件 60 例：codecs、levels、buffer、presets、logline、
                    # serial-service（注入假 serialport）、tools、回归护栏
 ```
 
@@ -188,9 +188,10 @@ node --test        # 8 个文件 56 例：codecs、levels、buffer、presets、l
 
 ### 版本号
 
-当前 `package.json` 为 **0.2.12**。`lib/routes.js` 与 `lib/client.js` 各自硬编码了一份 `PLUGIN_VERSION`
-（浏览器半边读不到 `package.json`），**两处仍是 0.2.4**：`GET /shinki-serial/status` 返回的
-`pluginVersion` 与面板角标显示的都是 0.2.4。改版本时三处一起改。
+当前 `package.json` 为 **0.2.12**；`main` 与 `dsh0.4.0` 已对齐到同一提交。`lib/routes.js` 与
+`lib/client.js` 各自硬编码了一份 `PLUGIN_VERSION`（浏览器半边读不到 `package.json`），当前两处均已
+同步为 **0.2.12**：`GET /shinki-serial/status` 返回的 `pluginVersion` 与面板角标显示的都是 0.2.12。
+改版本时三处一起改。
 
 版本按实际功能增量走，不随每次提交自动累加。发布 npm 包时 `files` 白名单只带 `lib`、
 `cordis.patch.yml`、`README.md`，发布前先同步上面三处版本号。
